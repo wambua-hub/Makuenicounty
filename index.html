@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Makueni County Enterprise ERP Gateway</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./global-styles.css">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --bg-dark: #0f172a;
+            --glass-bg: rgba(30, 41, 59, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        body { 
+            background-color: var(--bg-dark); 
+            color: white; 
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+        
+        /* Background Blobs */
+        .blob-1, .blob-2 {
+            position: absolute; border-radius: 50%; filter: blur(120px); z-index: -1; opacity: 0.5;
+        }
+        .blob-1 { top: -10%; left: -10%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(59,130,246,0.6) 0%, rgba(0,0,0,0) 70%); }
+        .blob-2 { bottom: -10%; right: -10%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(16,185,129,0.5) 0%, rgba(0,0,0,0) 70%); }
+
+        .header {
+            text-align: center;
+            padding: 60px 20px 40px;
+        }
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .header p {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .portal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            width: 100%;
+            padding: 0 20px 60px;
+        }
+
+        .portal-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .portal-card:hover {
+            transform: translateY(-10px);
+            background: rgba(59, 130, 246, 0.1);
+            border-color: rgba(59, 130, 246, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .portal-card h3 { font-size: 1.4rem; }
+        .portal-card p { color: #94a3b8; font-size: 0.95rem; }
+
+        .badge {
+            background: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: auto;
+        }
+
+        /* Specific Colors */
+        .c-citizen { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+        .c-staff { background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid #3b82f6; }
+        .c-health { background: linear-gradient(135deg, #0284c7, #0369a1); }
+        .c-agri { background: linear-gradient(135deg, #16a34a, #15803d); }
+        .c-finance { background: linear-gradient(135deg, #d97706, #b45309); }
+        .c-mobile { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+
+        footer {
+            margin-top: auto;
+            padding: 30px;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--glass-border);
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="blob-1"></div>
+    <div class="blob-2"></div>
+
+    <header class="header">
+        <h1>Makueni Digital ERP</h1>
+        <p>Centralized Gateway. Select a departmental portal below to access the live enterprise ecosystem.</p>
+    </header>
+
+    <div class="portal-grid">
+        <!-- Citizen Portal -->
+        <a href="apps/citizen-portal/index.html" class="portal-card">
+            <div class="icon-box c-citizen"><i class="fa-solid fa-users"></i></div>
+            <h3>Citizen Portal</h3>
+            <p>Public-facing UI for permits, land rates, and the Makueni Bot AI.</p>
+            <span class="badge">Live Module</span>
+        </a>
+
+        <!-- Staff Portal -->
+        <a href="apps/staff-portal/index.html" class="portal-card">
+            <div class="icon-box c-staff"><i class="fa-solid fa-chart-pie"></i></div>
+            <h3>Staff Admin Dashboard</h3>
+            <p>Internal backend dashboard for KPI tracking and revenue monitoring.</p>
+            <span class="badge">Live Module</span>
+        </a>
+
+        <!-- Health EMR -->
+        <a href="apps/health-portal/index.html" class="portal-card">
+            <div class="icon-box c-health"><i class="fa-solid fa-house-medical"></i></div>
+            <h3>Health Operations (EMR)</h3>
+            <p>Hospital management, patient triaging, and pharmacy inventory.</p>
+            <span class="badge">Live Module</span>
+        </a>
+
+        <!-- Agriculture Portal -->
+        <a href="apps/agriculture-portal/index.html" class="portal-card">
+            <div class="icon-box c-agri"><i class="fa-solid fa-wheat-awn"></i></div>
+            <h3>Agriculture Extension</h3>
+            <p>Farmer registry, subsidies, and live IoT weather sensor tracking.</p>
+            <span class="badge">Live Module</span>
+        </a>
+
+        <!-- Finance Portal -->
+        <a href="apps/finance-portal/index.html" class="portal-card">
+            <div class="icon-box c-finance"><i class="fa-solid fa-coins"></i></div>
+            <h3>Finance & Revenue</h3>
+            <p>Live integration dashboard for IFMIS, KRA, and M-Pesa transactions.</p>
+            <span class="badge">Live Module</span>
+        </a>
+
+        <!-- Mobile App -->
+        <a href="apps/mobile-app/index.html" class="portal-card">
+            <div class="icon-box c-mobile"><i class="fa-solid fa-mobile-screen"></i></div>
+            <h3>Mobile App Simulator</h3>
+            <p>Interactive web simulation of the cross-platform Flutter application.</p>
+            <span class="badge">Live Module</span>
+        </a>
+    </div>
+
+    <footer>
+        &copy; 2026 Makueni County Government • Powered by Enterprise Microservices Architecture
+    </footer>
+</body>
+</html>
